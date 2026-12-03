@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events · Grassroots Woodfired Pizza</title><link rel="icon" href="favicon.png"><style>
+:root{--ink:#1d1d1b;--muted:#6b6862;--line:#e6e1d8;--card:#fff;--bg:transparent;--accent:#1d1d1b;--low:#c8641e;--out:#8a8580;--ok:#3d6b35}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:inherit}.wrap{max-width:900px;margin:0 auto;padding:8px 16px 24px}
+.tabs{display:flex;gap:6px;justify-content:center;margin:4px 0 18px}.tabs button{font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.card{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;text-decoration:none}
+.card img,.card .noimg{width:120px;height:120px;object-fit:cover;border-radius:10px;flex:none;background:#f1ede6}
+.card .body{flex:1;min-width:0}.card h3{margin:0 0 4px;font-size:19px;line-height:1.25}.card .when{color:var(--muted);font-size:14px}
+.card .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:12px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid currentColor}
+.pill.low{color:var(--low)}.pill.sold_out,.pill.closed{color:var(--out)}.pill.on_sale{color:var(--ok)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:15px;font-weight:600;border:0;cursor:pointer}
+.btn.off{background:#d8d3ca;color:#5a5650;cursor:default}.price{font-size:14px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cal-head h3{margin:0;font-size:20px}
+.cal-head button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid .dow{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#faf8f4}
+.grid .day{min-height:96px;padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;font-size:13px}
+.grid .day.other{background:#faf8f4;color:#b5b0a8}.grid .day .n{font-size:12px;color:var(--muted)}.grid .day.today .n{font-weight:700;color:var(--ink)}
+.ev{display:block;margin-top:3px;padding:3px 5px;border-radius:6px;background:#f3efe7;text-decoration:none;line-height:1.25;overflow:hidden}
+.ev b{font-weight:600}.ev.sold_out,.ev.closed{opacity:.6}.ev small{display:block;color:var(--muted)}
+.dots{display:none}.picked{margin-top:14px}
+.sub{text-align:center;margin:22px 0 0;font-size:14px;color:var(--muted)}.sub a{color:var(--ink)}
+@media (max-width:620px){.card{flex-direction:column;align-items:stretch}.card img,.card .noimg{width:100%;height:190px}
+ .grid .day{min-height:52px;cursor:pointer}.grid .day .ev{display:none}.grid .day .dots{display:flex;gap:3px;margin-top:4px}
+ .grid .day .dots i{width:7px;height:7px;border-radius:50%;background:var(--ink)}.grid .day.sel{outline:2px solid var(--ink);outline-offset:-2px}}
+</style></head><body><div class="wrap">
+<div class="tabs" role="group" aria-label="View"><button id="t-list" aria-pressed="true">List</button><button id="t-cal" aria-pressed="false">Calendar</button></div>
+<div id="list"></div><div id="cal" hidden></div>
+<p class="sub">📅 <a href="events.ics" id="subscribe">Add all our events to your calendar</a></p></div>
+<script>
+const $=(s)=>document.querySelector(s);const esc=(s)=>String(s??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const money=(n)=>'$'+(Number(n)%1?Number(n).toFixed(2):Number(n));let events=[];let month=null;let picked=null;
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Toronto'});
+function size(){parent!==window&&parent.postMessage({grassrootsEvents:document.documentElement.scrollHeight},'*')}
+new ResizeObserver(size).observe(document.body);
+function buy(e){return e.buy_url?'<a class="btn" href="'+esc(e.buy_url)+'" target="_top">Buy Tickets</a>':'<span class="btn off">'+esc(e.availability_label)+'</span>'}
+function card(e){return '<div class="card"><a href="'+esc(e.page)+'">'+(e.images[0]?'<img src="'+esc(e.images[0])+'" alt="" loading="lazy">':'<div class="noimg"></div>')+'</a><div class="body"><a href="'+esc(e.page)+'" style="text-decoration:none"><h3>'+esc(e.title)+'</h3><div class="when">'+esc(e.when)+'</div></a>'
+ +'<div class="row">'+buy(e)+(e.availability==='low'?'<span class="pill '+e.availability+'">'+esc(e.availability_label)+'</span>':'')+(e.from!=null?'<span class="price">'+(e.prices.length>1?'From ':'')+money(e.from)+'</span>':'')+'</div></div></div>'}
+function list(){$('#list').innerHTML=events.length?events.map(card).join(''):'<p class="empty">No events on sale right now. Check back soon!</p>'}
+function cal(){const [y,m]=month.split('-').map(Number);const first=new Date(Date.UTC(y,m-1,1));const start=(first.getUTCDay()+6)%7;const days=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const name=first.toLocaleDateString('en-CA',{month:'long',year:'numeric',timeZone:'UTC'});let h='<div class="cal-head"><button id="prev" aria-label="Previous month">‹</button><h3>'+esc(name)+'</h3><button id="next" aria-label="Next month">›</button></div><div class="grid">';
+ h+=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d)=>'<div class="dow">'+d+'</div>').join('');
+ const cells=Math.ceil((start+days)/7)*7;for(let i=0;i<cells;i++){const d=new Date(Date.UTC(y,m-1,1+i-start));const iso=d.toISOString().slice(0,10);const evs=events.filter((e)=>e.date===iso);
+  h+='<div class="day'+(d.getUTCMonth()!==m-1?' other':'')+(iso===today?' today':'')+(iso===picked?' sel':'')+'" data-day="'+iso+'"><div class="n">'+d.getUTCDate()+'</div>'
+  +evs.map((e)=>'<a class="ev '+e.availability+'" href="'+esc(e.page)+'"><b>'+esc(e.title)+'</b><small>'+esc(e.time)+(e.availability==='sold_out'?' · Sold out':'')+'</small></a>').join('')
+  +(evs.length?'<div class="dots">'+evs.map(()=>'<i></i>').join('')+'</div>':'')+'</div>'}
+ h+='</div><div class="picked">'+(picked?events.filter((e)=>e.date===picked).map(card).join(''):'')+'</div>';$('#cal').innerHTML=h;
+ $('#prev').onclick=()=>{month=shift(-1);picked=null;cal()};$('#next').onclick=()=>{month=shift(1);picked=null;cal()};
+ document.querySelectorAll('.day[data-day]').forEach((c)=>c.onclick=(ev)=>{if(ev.target.closest('a')||innerWidth>620)return;picked=c.dataset.day;cal()})}
+function shift(n){const [y,m]=month.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+n,1));return d.toISOString().slice(0,7)}
+function show(v){$('#t-list').setAttribute('aria-pressed',v==='list');$('#t-cal').setAttribute('aria-pressed',v==='cal');$('#list').hidden=v!=='list';$('#cal').hidden=v!=='cal';if(v==='cal')cal()}
+$('#t-list').onclick=()=>show('list');$('#t-cal').onclick=()=>show('cal');
+$('#subscribe').href=new URL('events.ics',location.href).href.replace(/^https:/,'webcal:');
+fetch('events.json?'+Date.now()).then((r)=>r.json()).then((d)=>{events=d.events||[];month=(events[0]?.date||today).slice(0,7);list();if(location.hash==='#calendar')show('cal');size()}).catch(()=>{$('#list').innerHTML='<p class="empty">Events could not be loaded. Please try again.</p>'});
+</script></body></html>
