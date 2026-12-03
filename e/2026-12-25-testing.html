@@ -33,7 +33,9 @@ a{color:inherit}.wrap{max-width:900px;margin:0 auto;padding:8px 16px 24px}
 
 .hero{width:100%;max-height:440px;object-fit:cover;border-radius:14px;display:block}.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer}
 h1{font-size:30px;line-height:1.2;margin:18px 0 6px}.meta{color:var(--muted);margin:0 0 4px}.desc{white-space:pre-wrap;margin:16px 0}.buybox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.prices{margin:0;padding:0;list-style:none}.back{font-size:14px;color:var(--muted)}</style></head><body><div class="wrap">
+.prices{margin:0;padding:0;list-style:none}.back{font-size:14px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;font-weight:600}.qty select{font:inherit;font-weight:400;padding:9px 34px 9px 12px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+#buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}</style></head><body><div class="wrap">
 <p><a class="back" href="../index.html">← All events</a></p>
 <img class="hero" id="hero" src="../img/22faa4eb2b5c7275.jpg" alt="">
 
@@ -47,9 +49,18 @@ h1{font-size:30px;line-height:1.2;margin:18px 0 6px}.meta{color:var(--muted);mar
 const slug="2026-12-25-testing";const esc=(s)=>String(s??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function size(){parent!==window&&parent.postMessage({grassrootsEvents:document.documentElement.scrollHeight},'*')}new ResizeObserver(size).observe(document.body);
 document.getElementById('subscribe').href=new URL('../events.ics',location.href).href.replace(/^https:/,'webcal:');
+const money=(n)=>'$'+(Number(n)%1?Number(n).toFixed(2):Number(n));
+// One ticket type: pick how many here; each number has its own checkout, which shows that number and the total.
+function buy(e){const b=document.getElementById('buy');
+ if(!e.buy_url){b.innerHTML='<span class="btn off">'+esc(e.availability_label)+'</span>';return}
+ const c=e.buy_counts||[];if(!c.length){b.innerHTML='<a class="btn" href="'+esc(e.buy_url)+'" target="_top">Buy Tickets</a>';return}
+ const unit=e.prices.length===1?e.prices[0].amount:null;
+ b.innerHTML='<label class="qty">How many? <select id="qty">'+c.map((x)=>'<option value="'+esc(x.url)+'">'+x.qty+' ticket'+(x.qty>1?'s':'')+(unit!=null?' · '+money(unit*x.qty):'')+'</option>').join('')+'</select></label><a class="btn" id="go" href="'+esc(c[0].url)+'" target="_top">Buy Tickets</a>';
+ document.getElementById('qty').onchange=(ev)=>{document.getElementById('go').href=ev.target.value}}
+buy({"buy_url":"https://book.stripe.com/00weV62Up1Od45qdvZ8Zq2V","buy_counts":[{"qty":1,"url":"https://book.stripe.com/cNi00cbqV78x6dy4Zt8Zq2W"},{"qty":2,"url":"https://book.stripe.com/5kQaEQeD778x1XiajN8Zq2X"},{"qty":3,"url":"https://book.stripe.com/fZubIUbqVfF3eK4ajN8Zq2Y"},{"qty":4,"url":"https://book.stripe.com/cNieV68eJ3Wl1Xi0Jd8Zq2Z"},{"qty":5,"url":"https://book.stripe.com/9B6bIU9iN9gFfO81Nh8Zq30"},{"qty":6,"url":"https://book.stripe.com/9B68wI3YteAZ0TebnR8Zq31"},{"qty":7,"url":"https://book.stripe.com/28E6oA2UpeAZ7hCfE78Zq32"},{"qty":8,"url":"https://book.stripe.com/dRmcMY9iN9gFgSc1Nh8Zq33"}],"prices":[{"name":"Adult","amount":10}],"availability_label":"Tickets available"});
 if(parent===window)document.querySelector('.back').href='https://www.grassrootswoodfiredpizza.com/events'; // opened on its own (a shared link): back to the website
 // The seats as of the latest publish (this page can be older than events.json).
 fetch('../events.json?'+Date.now()).then((r)=>r.json()).then((d)=>{const e=(d.events||[]).find((x)=>x.slug===slug);if(!e){document.getElementById('buy').innerHTML='<span class="btn off">No longer on sale</span>';return}
  document.getElementById('avail').innerHTML=e.availability==='low'?'<span class="pill '+e.availability+'">'+esc(e.availability_label)+'</span>':'';
- document.getElementById('buy').innerHTML=e.buy_url?'<a class="btn" href="'+esc(e.buy_url)+'" target="_top">Buy Tickets</a>':'<span class="btn off">'+esc(e.availability_label)+'</span>'}).catch(()=>{});
+ buy(e)}).catch(()=>{});
 </script></body></html>
