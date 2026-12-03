@@ -1,3 +1,30 @@
 {
- "events": []
+ "events": [
+  {
+   "slug": "2026-12-25-testing",
+   "title": "Testing",
+   "date": "2026-12-25",
+   "start_time": "18:00",
+   "end_time": "20:30",
+   "when": "Friday, December 25, 6 pm to 8:30 pm",
+   "when_short": "Fri, Dec 25, 6 pm to 8:30 pm",
+   "time": "6 pm – 8:30 pm",
+   "description": "This is a test! This is a test!!",
+   "location": "Grassroots Woodfired Pizza, 760 Bruce Road 86, Lucknow, ON N0G 2H0",
+   "prices": [
+    {
+     "name": "Adult",
+     "amount": 10
+    }
+   ],
+   "from": 10,
+   "availability": "on_sale",
+   "availability_label": "Tickets available",
+   "buy_url": "https://book.stripe.com/00weV62Up1Od45qdvZ8Zq2V",
+   "page": "e/2026-12-25-testing.html",
+   "images": [
+    "img/22faa4eb2b5c7275.jpg"
+   ]
+  }
+ ]
 }
