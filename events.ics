@@ -7,16 +7,4 @@ X-WR-CALNAME:Grassroots Woodfired Pizza events
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
-BEGIN:VEVENT
-UID:gwp-1@grassrootswoodfiredpizza.com
-DTSTAMP:20261203T043102Z
-DTSTART;TZID=America/Toronto:20261225T180000
-DTEND;TZID=America/Toronto:20261225T203000
-SUMMARY:Testing
-LOCATION:Grassroots Woodfired Pizza\, 760 Bruce Road 86\, Lucknow\, ON N0G
-  2H0
-DESCRIPTION:This is a test! This is a test!!\n\nTickets: https://grassroot
- swfp.github.io/events/e/2026-12-25-testing.html
-URL:https://grassrootswfp.github.io/events/e/2026-12-25-testing.html
-END:VEVENT
 END:VCALENDAR
