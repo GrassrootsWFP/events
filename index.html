@@ -37,7 +37,7 @@ const money=(n)=>'$'+(Number(n)%1?Number(n).toFixed(2):Number(n));let events=[];
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Toronto'});
 function size(){parent!==window&&parent.postMessage({grassrootsEvents:document.documentElement.scrollHeight},'*')}
 new ResizeObserver(size).observe(document.body);
-function buy(e){return e.buy_url?'<a class="btn" href="'+esc(e.buy_counts&&e.buy_counts.length?e.page:e.buy_url)+'"'+(e.buy_counts&&e.buy_counts.length?'':' target="_top"')+'>Buy Tickets</a>':'<span class="btn off">'+esc(e.availability_label)+'</span>'}
+function buy(e){return e.buy_url?'<a class="btn" href="'+esc(e.buy_counts&&e.buy_counts.length?e.page:e.buy_url)+'"'+(e.buy_counts&&e.buy_counts.length?'':' target="_top"')+'>Buy Tickets</a>':e.waitlist_url?'<a class="btn" href="'+esc(e.waitlist_url)+'" target="_top">Join the wait list</a>':'<span class="btn off">'+esc(e.availability_label)+'</span>'}
 function card(e){return '<div class="card"><a href="'+esc(e.page)+'">'+(e.images[0]?'<img src="'+esc(e.images[0])+'" alt="" loading="lazy">':'<div class="noimg"></div>')+'</a><div class="body"><a href="'+esc(e.page)+'" style="text-decoration:none"><h3>'+esc(e.title)+'</h3><div class="when">'+esc(e.when)+'</div></a>'
  +'<div class="row">'+buy(e)+(e.availability==='low'?'<span class="pill '+e.availability+'">'+esc(e.availability_label)+'</span>':'')+(e.from!=null?'<span class="price">'+(e.prices.length>1?'From ':'')+money(e.from)+' + HST</span>':'')+'</div></div></div>'}
 function list(){$('#list').innerHTML=events.length?events.map(card).join(''):'<p class="empty">No events on sale right now. Check back soon!</p>'}
