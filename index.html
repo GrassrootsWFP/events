@@ -30,7 +30,7 @@ a{color:inherit}.wrap{max-width:900px;margin:0 auto;padding:8px 16px 24px}
 </style></head><body><div class="wrap">
 <div class="tabs" role="group" aria-label="View"><button id="t-list" aria-pressed="true">List</button><button id="t-cal" aria-pressed="false">Calendar</button></div>
 <div id="list"></div><div id="cal" hidden></div>
-<p class="sub">📅 <a href="events.ics" id="subscribe">Add all our events to your calendar</a></p></div>
+</div>
 <script>
 const $=(s)=>document.querySelector(s);const esc=(s)=>String(s??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const money=(n)=>'$'+(Number(n)%1?Number(n).toFixed(2):Number(n));let events=[];let month=null;let picked=null;
@@ -39,7 +39,7 @@ function size(){parent!==window&&parent.postMessage({grassrootsEvents:document.d
 new ResizeObserver(size).observe(document.body);
 function buy(e){return e.buy_url?'<a class="btn" href="'+esc(e.buy_counts&&e.buy_counts.length?e.page:e.buy_url)+'"'+(e.buy_counts&&e.buy_counts.length?'':' target="_top"')+'>Buy Tickets</a>':'<span class="btn off">'+esc(e.availability_label)+'</span>'}
 function card(e){return '<div class="card"><a href="'+esc(e.page)+'">'+(e.images[0]?'<img src="'+esc(e.images[0])+'" alt="" loading="lazy">':'<div class="noimg"></div>')+'</a><div class="body"><a href="'+esc(e.page)+'" style="text-decoration:none"><h3>'+esc(e.title)+'</h3><div class="when">'+esc(e.when)+'</div></a>'
- +'<div class="row">'+buy(e)+(e.availability==='low'?'<span class="pill '+e.availability+'">'+esc(e.availability_label)+'</span>':'')+(e.from!=null?'<span class="price">'+(e.prices.length>1?'From ':'')+money(e.from)+'</span>':'')+'</div></div></div>'}
+ +'<div class="row">'+buy(e)+(e.availability==='low'?'<span class="pill '+e.availability+'">'+esc(e.availability_label)+'</span>':'')+(e.from!=null?'<span class="price">'+(e.prices.length>1?'From ':'')+money(e.from)+' + HST</span>':'')+'</div></div></div>'}
 function list(){$('#list').innerHTML=events.length?events.map(card).join(''):'<p class="empty">No events on sale right now. Check back soon!</p>'}
 function cal(){const [y,m]=month.split('-').map(Number);const first=new Date(Date.UTC(y,m-1,1));const start=(first.getUTCDay()+6)%7;const days=new Date(Date.UTC(y,m,0)).getUTCDate();
  const name=first.toLocaleDateString('en-CA',{month:'long',year:'numeric',timeZone:'UTC'});let h='<div class="cal-head"><button id="prev" aria-label="Previous month">‹</button><h3>'+esc(name)+'</h3><button id="next" aria-label="Next month">›</button></div><div class="grid">';
@@ -54,6 +54,5 @@ function cal(){const [y,m]=month.split('-').map(Number);const first=new Date(Dat
 function shift(n){const [y,m]=month.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+n,1));return d.toISOString().slice(0,7)}
 function show(v){$('#t-list').setAttribute('aria-pressed',v==='list');$('#t-cal').setAttribute('aria-pressed',v==='cal');$('#list').hidden=v!=='list';$('#cal').hidden=v!=='cal';if(v==='cal')cal()}
 $('#t-list').onclick=()=>show('list');$('#t-cal').onclick=()=>show('cal');
-$('#subscribe').href=new URL('events.ics',location.href).href.replace(/^https:/,'webcal:');
 fetch('events.json?'+Date.now()).then((r)=>r.json()).then((d)=>{events=d.events||[];month=(events[0]?.date||today).slice(0,7);list();if(location.hash==='#calendar')show('cal');size()}).catch(()=>{$('#list').innerHTML='<p class="empty">Events could not be loaded. Please try again.</p>'});
 </script></body></html>

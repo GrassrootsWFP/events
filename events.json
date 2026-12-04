@@ -9,15 +9,21 @@
    "when": "Monday, June 7, 6 pm to 8:30 pm",
    "when_short": "Mon, Jun 7, 6 pm to 8:30 pm",
    "time": "6 pm – 8:30 pm",
+   "date_line": "Mon 7 Jun 2027 6:00 PM - 8:30 PM",
    "description": "A seasonal farm-to-table dining gathering inspired by the lunar calendar and ingredients grown at that time of year",
+   "description_html": "<p>A seasonal farm-to-table dining gathering inspired by the lunar calendar and ingredients grown at that time of year</p>",
    "location": "Grassroots Woodfired Pizza, 760 Bruce Road 86, Lucknow, ON N0G 2H0",
    "prices": [
     {
      "name": "Adult",
-     "amount": 2
+     "amount": 2,
+     "before": 1.77,
+     "hst": 0.23,
+     "total": 2
     }
    ],
-   "from": 2,
+   "hst_pct": 13,
+   "from": 1.77,
    "availability": "on_sale",
    "availability_label": "Tickets available",
    "buy_url": "https://book.stripe.com/14A3cogLfdwVfO8ajN8Zq3g",

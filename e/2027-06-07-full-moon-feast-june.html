@@ -32,35 +32,56 @@ a{color:inherit}.wrap{max-width:900px;margin:0 auto;padding:8px 16px 24px}
  .grid .day .dots i{width:7px;height:7px;border-radius:50%;background:var(--ink)}.grid .day.sel{outline:2px solid var(--ink);outline-offset:-2px}}
 
 .hero{width:100%;max-height:440px;object-fit:cover;border-radius:14px;display:block}.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer}
-h1{font-size:30px;line-height:1.2;margin:18px 0 6px}.meta{color:var(--muted);margin:0 0 4px}.desc{white-space:pre-wrap;margin:16px 0}.buybox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.prices{margin:0;padding:0;list-style:none}.back{font-size:14px;color:var(--muted)}
-.qty{display:flex;align-items:center;gap:8px;font-weight:600}.qty select{font:inherit;font-weight:400;padding:9px 34px 9px 12px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
-#buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}</style></head><body><div class="wrap">
+h1{font-size:30px;line-height:1.2;margin:18px 0 8px}.back{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--muted);font-size:15px;margin:0 0 20px}.meta span{display:inline-flex;align-items:center;gap:7px}.meta svg{width:17px;height:17px;flex:none}
+.box{border:1px solid var(--line);border-radius:8px;background:#fff}
+.sel{padding:22px 24px 14px}.sel h2{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;margin:0 0 16px}.sel h2 .pill{font-weight:400}
+.tt{display:flex;align-items:center;gap:16px;padding:18px 20px;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tt .nm{font-size:17px;font-weight:600;margin:0 0 4px}.tt .pr{font-size:19px;font-weight:600}.tt .pr small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px}
+.step{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.step button svg{width:20px;height:20px}.step button:disabled{background:#d8d3ca;cursor:default}
+.step output{min-width:42px;height:36px;padding:0 6px;border:2px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.foot{display:flex;align-items:center;gap:16px;padding:18px 24px;border-top:1px solid var(--line)}
+.foot .lab{font-size:17px;font-weight:600}.foot .sum{font-size:21px;font-weight:600}.foot small{display:block;color:var(--muted);font-size:13px}
+.next{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 36px;border-radius:999px;font-size:16px;font-weight:500;white-space:nowrap}
+.next svg{width:18px;height:18px}.next.off{background:#d8d3ca;color:#5a5650;cursor:default}
+.desc{padding:22px 24px;border-top:1px solid var(--line)}.desc>:first-child{margin-top:0}.desc>:last-child{margin-bottom:0}
+.desc p{margin:0 0 14px}.desc h2{font-size:21px;margin:22px 0 10px}.desc h3{font-size:17px;margin:20px 0 8px}.desc ul,.desc ol{margin:0 0 14px;padding-left:24px}.desc a{text-decoration:underline}
+.desc blockquote{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+@media (max-width:560px){.sel,.foot,.desc{padding-left:16px;padding-right:16px}.tt{flex-wrap:wrap;padding:14px 16px}.step{margin-left:0}.next{padding:13px 24px}}
+</style></head><body><div class="wrap">
 <p><a class="back" href="../index.html">← All events</a></p>
 <img class="hero" id="hero" src="../img/6871a28b3a7aa592.jpg" alt="">
 
-<h1>Full Moon Feast June</h1><p class="meta">Monday, June 7, 6 pm to 8:30 pm</p><p class="meta">Grassroots Woodfired Pizza, 760 Bruce Road 86, Lucknow, ON N0G 2H0</p>
-<div class="buybox"><ul class="prices"><li><b>$2</b> Adult</li></ul><span style="flex:1"></span>
-<span id="avail"></span>
-<span id="buy"><a class="btn" href="https://book.stripe.com/14A3cogLfdwVfO8ajN8Zq3g" target="_top">Buy Tickets</a></span></div>
-<div class="desc">A seasonal farm-to-table dining gathering inspired by the lunar calendar and ingredients grown at that time of year</div>
-<p class="sub">📅 <a href="../events.ics" id="subscribe">Add all our events to your calendar</a></p></div>
+<h1>Full Moon Feast June</h1>
+<div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/></svg>Mon 7 Jun 2027 6:00 PM - 8:30 PM</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Grassroots Woodfired Pizza, 760 Bruce Road 86, Lucknow, ON N0G 2H0</span></div>
+<div class="box"><div id="tickets"></div><div class="desc"><p>A seasonal farm-to-table dining gathering inspired by the lunar calendar and ingredients grown at that time of year</p></div></div></div>
 <script>
 const slug="2027-06-07-full-moon-feast-june";const esc=(s)=>String(s??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function size(){parent!==window&&parent.postMessage({grassrootsEvents:document.documentElement.scrollHeight},'*')}new ResizeObserver(size).observe(document.body);
-document.getElementById('subscribe').href=new URL('../events.ics',location.href).href.replace(/^https:/,'webcal:');
-const money=(n)=>'$'+(Number(n)%1?Number(n).toFixed(2):Number(n));
-// One ticket type: pick how many here; each number has its own checkout, which shows that number and the total.
-function buy(e){const b=document.getElementById('buy');
- if(!e.buy_url){b.innerHTML='<span class="btn off">'+esc(e.availability_label)+'</span>';return}
- const c=e.buy_counts||[];if(!c.length){b.innerHTML='<a class="btn" href="'+esc(e.buy_url)+'" target="_top">Buy Tickets</a>';return}
- const unit=e.prices.length===1?e.prices[0].amount:null;
- b.innerHTML='<label class="qty">How many? <select id="qty">'+c.map((x)=>'<option value="'+esc(x.url)+'">'+x.qty+' ticket'+(x.qty>1?'s':'')+(unit!=null?' · '+money(unit*x.qty):'')+'</option>').join('')+'</select></label><a class="btn" id="go" href="'+esc(c[0].url)+'" target="_top">Buy Tickets</a>';
- document.getElementById('qty').onchange=(ev)=>{document.getElementById('go').href=ev.target.value}}
-buy({"buy_url":"https://book.stripe.com/14A3cogLfdwVfO8ajN8Zq3g","buy_counts":[{"qty":1,"url":"https://book.stripe.com/eVq6oA8eJ2ShatOgIb8Zq3h"},{"qty":2,"url":"https://book.stripe.com/28E28k52x3Wl31meA38Zq3i"},{"qty":3,"url":"https://book.stripe.com/7sYcMYamR64t1Xi63x8Zq3j"},{"qty":4,"url":"https://book.stripe.com/6oU6oA3YtfF38lG2Rl8Zq3k"},{"qty":5,"url":"https://book.stripe.com/3cI4gsamRboN6dydvZ8Zq3l"},{"qty":6,"url":"https://book.stripe.com/bJe28kbqV64tdG077B8Zq3m"},{"qty":7,"url":"https://book.stripe.com/dRm5kw3YtboN1Xi8bF8Zq3n"},{"qty":8,"url":"https://book.stripe.com/fZudR2cuZakJ7hCfE78Zq3o"},{"qty":9,"url":"https://book.stripe.com/9B65kw66B78x45qcrV8Zq3p"},{"qty":10,"url":"https://book.stripe.com/bJe9AM66BeAZ1Xi3Vp8Zq3q"}],"prices":[{"name":"Adult","amount":2}],"availability_label":"Tickets available"});
+const m2=(n)=>'$'+Number(n).toFixed(2);
+const svg=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+let ev=null,qty=1;
+// One kind of ticket: pick how many here (each number has its own checkout, which shows that number and the total).
+// Several kinds: the checkout asks how many of each.
+function draw(e){ev=e;const t=document.getElementById('tickets');
+ const counts=e.buy_url?(e.buy_counts||[]):[];const one=e.prices.length===1&&counts.length>0;const most=one?Math.max(...counts.map((c)=>c.qty)):0;
+ if(one)qty=Math.min(Math.max(qty,1),most);
+ let h='<div class="sel"><h2>Select tickets'+(e.availability==='low'?'<span class="pill low">'+esc(e.availability_label)+'</span>':'')+'</h2>'
+  +e.prices.map((p)=>'<div class="tt"><div><div class="nm">'+esc(p.name)+'</div><div class="pr">'+m2(p.before)+'<small>+ '+m2(p.hst)+' HST</small></div></div>'
+   +(one?'<div class="step"><button type="button" id="minus" aria-label="One ticket fewer"'+(qty<=1?' disabled':'')+'>'+svg('M5 12h14')+'</button><output id="n" aria-live="polite">'+qty+'</output><button type="button" id="plus" aria-label="One ticket more"'+(qty>=most?' disabled':'')+'>'+svg('M12 5v14M5 12h14')+'</button></div>':'')+'</div>').join('')+'</div>';
+ const arrow=svg('M4 12h15M13 6l6 6-6 6');
+ if(!e.buy_url)h+='<div class="foot"><span class="next off">'+esc(e.availability_label)+'</span></div>';
+ else if(one){const p=e.prices[0];const url=(counts.find((c)=>c.qty===qty)||counts[0]).url;
+  const tot=Math.round(p.total*qty*100)/100,pre=Math.round(tot/(1+(e.hst_pct??13)/100)*100)/100; // split as the books split the sale
+  h+='<div class="foot"><div><div class="lab">Subtotal</div><div class="sum">'+m2(tot)+'</div><small>'+m2(pre)+' + '+m2(tot-pre)+' HST</small></div><a class="next" href="'+esc(url)+'" target="_top">'+arrow+'Next</a></div>'}
+ else h+='<div class="foot"><small>You pick how many of each on the next page.</small><a class="next" href="'+esc(e.buy_url)+'" target="_top">'+arrow+'Next</a></div>';
+ t.innerHTML=h;
+ if(one){document.getElementById('minus').onclick=()=>{qty--;draw(ev)};document.getElementById('plus').onclick=()=>{qty++;draw(ev)}}}
+draw({"buy_url":"https://book.stripe.com/14A3cogLfdwVfO8ajN8Zq3g","buy_counts":[{"qty":1,"url":"https://book.stripe.com/eVq6oA8eJ2ShatOgIb8Zq3h"},{"qty":2,"url":"https://book.stripe.com/28E28k52x3Wl31meA38Zq3i"},{"qty":3,"url":"https://book.stripe.com/7sYcMYamR64t1Xi63x8Zq3j"},{"qty":4,"url":"https://book.stripe.com/6oU6oA3YtfF38lG2Rl8Zq3k"},{"qty":5,"url":"https://book.stripe.com/3cI4gsamRboN6dydvZ8Zq3l"},{"qty":6,"url":"https://book.stripe.com/bJe28kbqV64tdG077B8Zq3m"},{"qty":7,"url":"https://book.stripe.com/dRm5kw3YtboN1Xi8bF8Zq3n"},{"qty":8,"url":"https://book.stripe.com/fZudR2cuZakJ7hCfE78Zq3o"},{"qty":9,"url":"https://book.stripe.com/9B65kw66B78x45qcrV8Zq3p"},{"qty":10,"url":"https://book.stripe.com/bJe9AM66BeAZ1Xi3Vp8Zq3q"}],"prices":[{"name":"Adult","amount":2,"before":1.77,"hst":0.23,"total":2}],"hst_pct":13,"availability":"on_sale","availability_label":"Tickets available"});
 if(parent===window)document.querySelector('.back').href='https://www.grassrootswoodfiredpizza.com/events'; // opened on its own (a shared link): back to the website
 // The seats as of the latest publish (this page can be older than events.json).
-fetch('../events.json?'+Date.now()).then((r)=>r.json()).then((d)=>{const e=(d.events||[]).find((x)=>x.slug===slug);if(!e){document.getElementById('buy').innerHTML='<span class="btn off">No longer on sale</span>';return}
- document.getElementById('avail').innerHTML=e.availability==='low'?'<span class="pill '+e.availability+'">'+esc(e.availability_label)+'</span>':'';
- buy(e)}).catch(()=>{});
+fetch('../events.json?'+Date.now()).then((r)=>r.json()).then((d)=>{const e=(d.events||[]).find((x)=>x.slug===slug);
+ draw(e||{...ev,buy_url:null,buy_counts:[],availability:'closed',availability_label:'No longer on sale'})}).catch(()=>{});
 </script></body></html>
