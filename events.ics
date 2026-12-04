@@ -7,4 +7,18 @@ X-WR-CALNAME:Grassroots Woodfired Pizza events
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:gwp-1@grassrootswoodfiredpizza.com
+DTSTAMP:20261204T025557Z
+DTSTART;TZID=America/Toronto:20270607T180000
+DTEND;TZID=America/Toronto:20270607T203000
+SUMMARY:Full Moon Feast June
+LOCATION:Grassroots Woodfired Pizza\, 760 Bruce Road 86\, Lucknow\, ON N0G
+  2H0
+DESCRIPTION:A seasonal farm-to-table dining gathering inspired by the luna
+ r calendar and ingredients grown at that time of year\n\nTickets: https://
+ grassrootswfp.github.io/events/e/2027-06-07-full-moon-feast-june.html
+URL:https://grassrootswfp.github.io/events/e/2027-06-07-full-moon-feast-ju
+ ne.html
+END:VEVENT
 END:VCALENDAR
