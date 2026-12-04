@@ -24,52 +24,11 @@
    ],
    "hst_pct": 13,
    "from": 2,
-   "availability": "on_sale",
-   "availability_label": "Tickets available",
-   "buy_url": "https://book.stripe.com/cNibIU2Up64tfO8crV8Zq3r",
-   "buy_counts": [
-    {
-     "qty": 1,
-     "url": "https://book.stripe.com/6oU7sE9iNdwVatObnR8Zq3s"
-    },
-    {
-     "qty": 2,
-     "url": "https://book.stripe.com/dRm9AM0MhboN6dy9fJ8Zq3t"
-    },
-    {
-     "qty": 3,
-     "url": "https://book.stripe.com/5kQ9AM52xeAZ7hCfE78Zq3u"
-    },
-    {
-     "qty": 4,
-     "url": "https://book.stripe.com/9B628k8eJdwV31m3Vp8Zq3v"
-    },
-    {
-     "qty": 5,
-     "url": "https://book.stripe.com/cNi3coeD750p8lG3Vp8Zq3w"
-    },
-    {
-     "qty": 6,
-     "url": "https://book.stripe.com/4gMbIUamR78xgScdvZ8Zq3x"
-    },
-    {
-     "qty": 7,
-     "url": "https://book.stripe.com/4gMaEQ9iN3Wl31m63x8Zq3y"
-    },
-    {
-     "qty": 8,
-     "url": "https://book.stripe.com/eVq6oA1Ql1Od8lGdvZ8Zq3z"
-    },
-    {
-     "qty": 9,
-     "url": "https://book.stripe.com/4gMeV6bqVeAZ8lG2Rl8Zq3A"
-    },
-    {
-     "qty": 10,
-     "url": "https://book.stripe.com/28E14g9iN50peK44Zt8Zq3B"
-    }
-   ],
-   "waitlist_url": null,
+   "availability": "sold_out",
+   "availability_label": "Sold out",
+   "buy_url": null,
+   "buy_counts": [],
+   "waitlist_url": "https://forms.fillout.com/t/wpGy9GMASmus?event=1&title=Full+Moon+Feast+June%2C+Mon%2C+Jun+7%2C+6+pm+to+8%3A30+pm",
    "page": "e/2027-06-07-full-moon-feast-june.html",
    "images": [
     "img/6871a28b3a7aa592.jpg"
