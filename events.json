@@ -24,11 +24,24 @@
    ],
    "hst_pct": 13,
    "from": 2,
-   "availability": "sold_out",
-   "availability_label": "Sold out",
-   "buy_url": null,
-   "buy_counts": [],
-   "waitlist_url": "https://forms.fillout.com/t/wpGy9GMASmus?event=1&title=Full+Moon+Feast+June%2C+Mon%2C+Jun+7%2C+6+pm+to+8%3A30+pm",
+   "availability": "low",
+   "availability_label": "Only 3 left",
+   "buy_url": "https://book.stripe.com/cNibIU2Up64tfO8crV8Zq3r",
+   "buy_counts": [
+    {
+     "qty": 1,
+     "url": "https://book.stripe.com/6oU7sE9iNdwVatObnR8Zq3s"
+    },
+    {
+     "qty": 2,
+     "url": "https://book.stripe.com/dRm9AM0MhboN6dy9fJ8Zq3t"
+    },
+    {
+     "qty": 3,
+     "url": "https://book.stripe.com/5kQ9AM52xeAZ7hCfE78Zq3u"
+    }
+   ],
+   "waitlist_url": null,
    "page": "e/2027-06-07-full-moon-feast-june.html",
    "images": [
     "img/6871a28b3a7aa592.jpg"

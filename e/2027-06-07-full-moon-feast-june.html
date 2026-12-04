@@ -79,7 +79,7 @@ function draw(e){ev=e;const t=document.getElementById('tickets');
  else h+='<div class="foot"><small>You pick how many of each on the next page.</small><a class="next" href="'+esc(e.buy_url)+'" target="_top">'+arrow+'Next</a></div>';
  t.innerHTML=h;
  if(one){document.getElementById('minus').onclick=()=>{qty--;draw(ev)};document.getElementById('plus').onclick=()=>{qty++;draw(ev)}}}
-draw({"buy_url":null,"buy_counts":[],"waitlist_url":"https://forms.fillout.com/t/wpGy9GMASmus?event=1&title=Full+Moon+Feast+June%2C+Mon%2C+Jun+7%2C+6+pm+to+8%3A30+pm","prices":[{"name":"General Admission","amount":2.26,"before":2,"hst":0.26,"total":2.26}],"hst_pct":13,"availability":"sold_out","availability_label":"Sold out"});
+draw({"buy_url":"https://book.stripe.com/cNibIU2Up64tfO8crV8Zq3r","buy_counts":[{"qty":1,"url":"https://book.stripe.com/6oU7sE9iNdwVatObnR8Zq3s"},{"qty":2,"url":"https://book.stripe.com/dRm9AM0MhboN6dy9fJ8Zq3t"},{"qty":3,"url":"https://book.stripe.com/5kQ9AM52xeAZ7hCfE78Zq3u"}],"waitlist_url":null,"prices":[{"name":"General Admission","amount":2.26,"before":2,"hst":0.26,"total":2.26}],"hst_pct":13,"availability":"low","availability_label":"Only 3 left"});
 if(parent===window)document.querySelector('.back').href='https://www.grassrootswoodfiredpizza.com/events'; // opened on its own (a shared link): back to the website
 // The seats as of the latest publish (this page can be older than events.json).
 fetch('../events.json?'+Date.now()).then((r)=>r.json()).then((d)=>{const e=(d.events||[]).find((x)=>x.slug===slug);
